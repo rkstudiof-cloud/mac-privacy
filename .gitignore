@@ -9,3 +9,5 @@
 private-source/
 output/
 Mac-privacy-*
+
+native/build/
