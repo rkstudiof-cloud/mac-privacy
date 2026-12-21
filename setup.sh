@@ -1,5 +1,5 @@
 #!/bin/bash
-# Mac Privacy v0.1.0 • compatible with Apple's /bin/bash 3.2
+# Mac Privacy v0.1.1 • compatible with Apple's /bin/bash 3.2
 # No shell profile, package manager, telemetry, saved queries or browser API.
 set -euo pipefail
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
@@ -31,7 +31,7 @@ ask() {
 tty_only() { [[ -t 0 && -t 1 ]] || fail 'Run in an interactive Terminal window.'; }
 help_text() {
     cat <<'PLAN'
-Mac Privacy  •  v0.1.0 preview for personal Macs
+Mac Privacy  •  v0.1.1 preview for personal Macs
   --plan       Read this plan. No network activity or changes.
   --preview    Download verified AdGuard Home and HaGeZi PRO++ and test
                Cloudflare HTTPS on temporary local ports. No admin access.
@@ -575,8 +575,22 @@ apps() {
         fi
     fi
     cat <<'GUIDE'
-Chrome • choose Add to Chrome for uBlock Origin Lite by Raymond Hill.
-Select Basic. Check EasyPrivacy if available and keep site access on click.
+Chrome • manual steps in your chosen regular profile
+Review uBlock Origin Lite by Raymond Hill. A new install may ask for access
+to all sites. Skip it if uncomfortable. If accepted, restrict access before
+browsing. Open Extensions > Manage extensions > uBlock Origin Lite > Details.
+Start with Site access set to On click and Basic as the extension default.
+Review existing exceptions before changing them. Check EasyPrivacy if offered.
+
+Optional streaming exceptions • no browser permissions are set by this script
+On www.primevideo.com and www.youtube.com, open uBlock Origin Lite separately.
+Choose Optimal for this website only. Approve read/change access only for
+the matching site, then reload. Keep Basic everywhere else. Check that Chrome
+shows On specific sites with only those two hosts and test normal playback.
+Ads may still appear. To undo, switch each site to Basic and remove its entry
+from Site access. Confirm On click when no exceptions remain.
+
+Chrome privacy settings
 Settings > Privacy and security > Third-party cookies > Block.
 Security > Safe Browsing > Standard or keep Enhanced. Leave stronger settings on.
 Review Ad privacy where available. Only after verifying system filtering, decide
