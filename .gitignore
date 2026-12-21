@@ -1,0 +1,11 @@
+.DS_Store
+.env*
+*.log
+*.dmg
+*.zip
+*.yaml
+*.plist
+*.csv
+private-source/
+output/
+Mac-privacy-*
