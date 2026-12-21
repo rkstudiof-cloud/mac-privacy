@@ -14,7 +14,10 @@ for arch in arm64 x86_64; do
         native/Privacy.swift native/Actions.swift native/Tests.swift -o "$out/$arch"
 done
 xcrun lipo -create "$out/arm64" "$out/x86_64" -output "$app/Contents/MacOS/AagamPrivacy"
-xcrun lipo "$app/Contents/MacOS/AagamPrivacy" -verify_arch arm64 x86_64
+archs=$(xcrun lipo -archs "$app/Contents/MacOS/AagamPrivacy")
+for arch in arm64 x86_64; do
+    grep -qw "$arch" <<< "$archs"
+done
 codesign --force --sign - --options runtime "$app"
 codesign --verify --strict "$app"
 "$app/Contents/MacOS/AagamPrivacy" --self-test
