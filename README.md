@@ -1,10 +1,12 @@
 # Mac Privacy
 
-When you open a shopping page, an advertising company may also hear from your browser. We used free tools to block many of those extra connections, reduce email tracking and see when apps go online.
+<img src="aagam.svg" width="36" height="36" align="middle" alt=""> &nbsp; **Powered by [Aagam](https://aagam.dev/)** · Free preview for personal Macs
+
+When you open a shopping page, your browser may also contact an advertising company. Mac Privacy helps block many of those extra connections. You can also reduce email tracking and see when apps go online.
 
 **Reading this page changes nothing.** You can use the Chrome or email tips without installing the Mac filter.
 
-[Download the guide to read offline](https://github.com/rkstudiof-cloud/mac-privacy/releases/download/v0.1.2/guide.html) · [Try it](#start-here) · [Undo changes](#undo)
+[Download the guide to read offline](https://github.com/rkstudiof-cloud/mac-privacy/releases/download/v0.1.3/guide.html) · [Aagam’s plan](#how-we-built-the-privacy-plan) · [Try it](#start-here) · [Undo changes](#undo)
 
 ## Will this slow down my internet?
 
@@ -28,9 +30,17 @@ Try a video call and upload the same file before and after setup. The short test
 
 **What’s still unverified?** We wrote the setup script with AI assistance. It hasn’t had an independent security review or Apple’s installer checks. If you don’t trust the source, skip the command. Stop if a check fails or your Mac warns you. [What we tested](VERIFICATION.md)
 
+## How we built the privacy plan
+
+Aagam powers the privacy plan, the guided setup and the tests behind Mac Privacy. **You should be able to see what changes, decide what to keep and undo it yourself.**
+
+1. **Start small.** The first test runs a filter on your Mac and then stops. You decide whether to keep it.
+2. **Test the trade-offs.** In our short video tests, we saw fewer ads with stronger filtering. But the extension needed permission to read and change pages. So we recommend Basic for everyday browsing. You can give it more access on just YouTube and Prime Video if you choose. [See the Chrome steps](#streaming-in-chrome).
+3. **Keep control.** Save the [undo steps](#undo) first. Check your usual sites, video calls and uploads before deciding what works for you.
+
 ## What happens to my personal information?
 
-The setup sends the project team no report. The filter is set to keep no list of your website lookups. GitHub and the companies providing downloads see your requests. The service that helps your Mac find websites can see the names it looks up. Sites where you sign in can still record what you do.
+You don’t need an Aagam account. Your browsing doesn’t go through Aagam, and the setup sends Aagam no browsing history or test results. The filter is set to keep no list of your website lookups. GitHub and the companies providing downloads see your requests. The service that helps your Mac find websites can see the names it looks up. Sites where you sign in can still record what you do.
 
 This setup is free. You don’t need a new online account. It leaves your router, phone and other computers alone.
 

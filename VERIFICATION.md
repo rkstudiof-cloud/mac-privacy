@@ -1,4 +1,6 @@
-# Release checks · Guide v0.1.2
+# Mac Privacy · Release checks · Guide v0.1.3
+
+**Powered by [Aagam](https://aagam.dev/)** · Aagam provides the privacy plan and setup infrastructure, including the installer, tests and recovery instructions. AdGuard Home runs locally. The installer uses no Aagam service for DNS, reporting or account access.
 
 This documentation release keeps the v0.1.1 installer unchanged. [Plain-language overview](README.md) · [Full setup notes](SETUP.md)
 
