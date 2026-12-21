@@ -2,21 +2,26 @@
 
 <img src="aagam.svg" width="36" height="36" align="middle" alt=""> &nbsp; **Powered by [Aagam](https://aagam.dev/)** · Free preview for personal Macs
 
-When you open a shopping page, your browser may also contact an advertising company. Mac Privacy helps block many of those extra connections. You can also reduce email tracking and see when apps go online.
+**You visited a shop. Who else noticed?** Opening one page can tell advertisers you were there. Mac Privacy helps block those extra connections.
 
-**Reading this page changes nothing.** You can use the Chrome or email tips without installing the Mac filter.
+In [one Mac test](VERIFICATION.md#tracker-test), the filter blocked **11 of 12** known tracker addresses. Results vary. Video ads can still appear.
 
-[Download the guide to read offline](https://github.com/rkstudiof-cloud/mac-privacy/releases/download/v0.1.3/guide.html) · [Aagam’s plan](#how-we-built-the-privacy-plan) · [Try it](#start-here) · [Undo changes](#undo)
+[**Download the illustrated guide**](https://github.com/rkstudiof-cloud/mac-privacy/releases/download/v0.1.4/guide.html) · [Undo changes](#undo)
 
-## Will this slow down my internet?
+## Start here
 
-**Our downloads stayed about the same.** Sending files was about 9% slower in our last test. We tested one Mac on one Wi-Fi connection. We can’t tell whether the software caused the difference. Some sites may take a little longer to open.
+Pick one. Chrome and Spark Classic need no extra apps.
 
-Try a video call and upload the same file before and after setup. The short test below checks whether the filter works. It doesn’t measure speed. [See the measurements](VERIFICATION.md#internet-speed)
+- [**Chrome**](#streaming-in-chrome) · Limit tracking between sites.
+- [**Spark Classic**](#email) · Reduce email tracking.
+- [**Mac filter**](#try-it-once) · Test blocking across apps.
 
-## Will this install apps I don’t know?
+**Speed** · Downloads stayed similar. Our last upload was 9% slower. We ran too few tests to tell why. [Measurements](VERIFICATION.md#internet-speed)
 
-**The test downloads and runs one program called AdGuard Home.** It stops and removes the temporary files afterward. Keeping the filter or adding apps requires your approval.
+**Trust** · The test runs AdGuard Home temporarily. The installer still needs independent review and full testing on clean Macs. [Check the software](VERIFICATION.md)
+
+<details>
+<summary>What runs, and who sees my data?</summary>
 
 | What you’ll see | Why it’s there | Your choice |
 | --- | --- | --- |
@@ -30,27 +35,32 @@ Try a video call and upload the same file before and after setup. The short test
 
 **What’s still unverified?** We wrote the setup script with AI assistance. It hasn’t had an independent security review or Apple’s installer checks. If you don’t trust the source, skip the command. Stop if a check fails or your Mac warns you. [What we tested](VERIFICATION.md)
 
-## How we built the privacy plan
-
-Aagam powers the privacy plan, the guided setup and the tests behind Mac Privacy. **You should be able to see what changes, decide what to keep and undo it yourself.**
-
-1. **Start small.** The first test runs a filter on your Mac and then stops. You decide whether to keep it.
-2. **Test the trade-offs.** In our short video tests, we saw fewer ads with stronger filtering. But the extension needed permission to read and change pages. So we recommend Basic for everyday browsing. You can give it more access on just YouTube and Prime Video if you choose. [See the Chrome steps](#streaming-in-chrome).
-3. **Keep control.** Save the [undo steps](#undo) first. Check your usual sites, video calls and uploads before deciding what works for you.
-
-## What happens to my personal information?
-
 You don’t need an Aagam account. Your browsing doesn’t go through Aagam, and the setup sends Aagam no browsing history or test results. The filter is set to keep no list of your website lookups. GitHub and the companies providing downloads see your requests. The service that helps your Mac find websites can see the names it looks up. Sites where you sign in can still record what you do.
 
 This setup is free. You don’t need a new online account. It leaves your router, phone and other computers alone.
 
-## Start here
+</details>
+
+<a id="streaming-in-chrome"></a>
+
+## Chrome
+
+Open **Settings → Privacy and security → Third-party cookies → Block third-party cookies**. Keep Safe Browsing on. If sign-in breaks, reverse the cookie change. [Optional ad blocking and video settings](SETUP.md#streaming-in-chrome)
+
+## Email
+
+In Spark Classic, turn off **Settings → General → Privacy → Load Remote Images**. Pictures wait for a click. Loading one can still reveal that you opened the message.
+
+## Try it once
+
+<details>
+<summary>Show the Mac filter test and optional installation</summary>
 
 **This is an early version.** We tested the temporary check on a Mac with an Apple chip. We still need to test a full installation, restart and removal on clean Macs. Start on a spare personal Mac with macOS 14 or newer. Skip the command on work or shared Macs, with a VPN, another filter, custom Wi-Fi settings or a network that asks you to sign in.
 
-If you only want [Chrome](#streaming-in-chrome) or [email](#email) changes, skip both commands. **Save this page before installing.** If the filter stops working, websites may stop opening. The [undo steps](#undo) work offline.
+**Save this page before installing.** If the filter stops working, websites may stop opening. The [undo steps](#undo) work offline.
 
-### Try it once
+This downloads and runs AdGuard Home briefly. It asks Cloudflare to find a few website names. It leaves Wi-Fi settings unchanged and stops afterward.
 
 Review [what runs](https://github.com/rkstudiof-cloud/mac-privacy/blob/769a87fb353e6f92fd55395ee3019daa02c32c25/setup.sh) or ask someone you trust to check it. If you’re comfortable, press **⌘ Space**, type **Terminal** and open it. Copy the whole line, paste it and press Return.
 
@@ -58,7 +68,7 @@ Review [what runs](https://github.com/rkstudiof-cloud/mac-privacy/blob/769a87fb3
 (f=$(/usr/bin/mktemp /private/tmp/mac-privacy.XXXXXXXX) && trap '/bin/rm -f "$f"' EXIT && /usr/bin/curl -qfsS https://raw.githubusercontent.com/rkstudiof-cloud/mac-privacy/769a87fb353e6f92fd55395ee3019daa02c32c25/setup.sh -o "$f" && echo "cecf03146bc19a28f7eff6a8ab823688c12a3d693fad135e62a964abe6471b0f  $f" | /usr/bin/shasum -a 256 -c - && /bin/bash "$f" --preview)
 ```
 
-Look for **Preview passed**. The test asks Cloudflare to find a few website names and checks that a known tracker is blocked. It stops without changing Wi-Fi settings. It needs no administrator password and gives no ongoing protection.
+Look for **Preview passed**. The test checks that a known tracker is blocked. It needs no administrator password and gives no ongoing protection.
 
 <details>
 <summary><strong>Keep the filter running · installation command</strong></summary>
@@ -78,29 +88,12 @@ Back up first. Save the [recovery steps](#undo) offline. You need to be able to 
 
 </details>
 
-## Streaming in Chrome
-
-In **Settings → Privacy and security**, block third-party cookies to limit tracking between sites. Keep Safe Browsing on Standard or Enhanced.
-
-**Basic** already blocks many ads. **Optimal** gives the extension permission to read and change pages on sites you choose. Ads can still appear on Prime Video and YouTube.
-
-<details>
-<summary>Set up the extension and limit its access</summary>
-
-1. Use your regular Chrome profile. Choose **uBlock Origin Lite by Raymond Hill** in the Chrome Web Store. If it requests access to all sites, you can decline. If you accept, restrict it before browsing.
-2. Open Extensions → Manage extensions → uBlock Origin Lite → Details → Site access. Note any existing exceptions. Start with **On click** or **On select** and **Basic** as the default.
-3. For stronger filtering, open the extension on **www.primevideo.com** and **www.youtube.com** separately. Select **Optimal** for that website, approve only its address and reload. Stop if asked to allow all sites at this step.
-4. Verify **On specific sites** lists only those two. Check Basic elsewhere. To undo, switch each site back to Basic and remove its entry in Chrome’s Site access list.
-
-[Full Chrome instructions](SETUP.md#streaming-in-chrome)
-
 </details>
 
-## Email
-
-In Spark Classic, open **Settings → General → Privacy** and turn off **Load Remote Images**. Pictures wait for your click. Opening a picture or following a link can still tell the sender you interacted.
-
 ## Undo
+
+<details>
+<summary>Restore your connection or remove the filter</summary>
 
 If you only ran the short test, there’s nothing to undo. If one site breaks, reverse your last change there first.
 
@@ -111,3 +104,9 @@ If you only ran the short test, there’s nothing to undo. If one site breaks, r
 ```
 
 **Already offline?** If this setup added `127.0.0.1` and `::1` as the only two entries, open System Settings → Wi-Fi → Details → DNS. Remove just those entries, click OK and apply. Leave unfamiliar settings alone. Check the connection and run the undo command. [More recovery help](SETUP.md#undo)
+
+</details>
+
+## How we built the privacy plan
+
+Aagam powers the plan, setup and tests. You choose what to keep. Filtering runs on your Mac and sends no browsing history to Aagam. [Detailed setup](SETUP.md) · [Test results](VERIFICATION.md)

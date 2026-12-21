@@ -1,4 +1,4 @@
-# Mac Privacy · Release checks · Guide v0.1.3
+# Mac Privacy · Release checks · Guide v0.1.4
 
 **Powered by [Aagam](https://aagam.dev/)** · Aagam provides the privacy plan and setup infrastructure, including the installer, tests and recovery instructions. AdGuard Home runs locally. The installer uses no Aagam service for DNS, reporting or account access.
 
@@ -23,6 +23,10 @@ The maintainer checked the two AdGuard Home archives against the [v1.0.2 checksu
 - [Google Chrome](https://www.google.com/chrome/) stable is a changing vendor download. Google team `EQHXZ8M8AV`, bundle `com.google.Chrome`. The two app bundles are checked for publisher and identifier with codesign and assessed by Gatekeeper before installation. No quarantine removal or Gatekeeper override. Installation requires a writable Applications folder.
 - [HaGeZi Multi PRO++](https://github.com/hagezi/dns-blocklists) changes regularly. Setup checks HTTPS, title, size, domain-rule syntax and a known control. Future list refreshes are handled by [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome/wiki/Configuration) itself. They depend on continued publisher trust.
 - No package manager, automatic code updater or runtime libraries are installed by the script. Vendors may provide their own software updates. Follow publisher advisories and recheck signatures when updating pins.
+
+## Tracker test
+
+In an earlier test on one Mac, AdGuard Home with HaGeZi PRO++ blocked 11 of 12 selected tracker domain names. All 40 ordinary service names in the comparison resolved. These were address lookups, not page loads. The sample cannot predict an overall blocking rate or whether you will see a particular ad. The short public preview checks a single tracker. The shop illustration is a simulation.
 
 ## Internet speed
 

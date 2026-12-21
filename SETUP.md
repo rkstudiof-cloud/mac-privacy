@@ -6,7 +6,7 @@
 
 **One Terminal command for a guided Mac privacy setup.** Preview tracker blocking, choose a DNS provider, then review Chrome, email and firewall settings. Built with AI assistance and free tools.
 
-**Installer v0.1.1 • Preview release.** The temporary DNS preview ran on Apple silicon. Installation, interruption and rollback have been simulated. A complete admin install, reboot and uninstall on a clean Mac and Intel hardware still need testing. Use a spare Mac first. [Read the script](setup.sh) · [Download the HTML guide](https://github.com/rkstudiof-cloud/mac-privacy/releases/download/v0.1.3/guide.html) · [Recovery](#undo)
+**Installer v0.1.1 • Preview release.** The temporary DNS preview ran on Apple silicon. Installation, interruption and rollback have been simulated. A complete admin install, reboot and uninstall on a clean Mac and Intel hardware still need testing. Use a spare Mac first. [Read the script](setup.sh) · [Download the HTML guide](https://github.com/rkstudiof-cloud/mac-privacy/releases/download/v0.1.4/guide.html) · [Recovery](#undo)
 
 **Already have uBlock Origin Lite?** Go straight to [Streaming in Chrome](#streaming-in-chrome). You can do this without running the installer or changing DNS.
 
