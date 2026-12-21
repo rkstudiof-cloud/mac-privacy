@@ -1,10 +1,10 @@
-# Release checks · v0.1.0
+# Release checks · v0.1.1
 
 Review [setup.sh](setup.sh) before allowing privileged changes. This is a source release. It is not a signed or notarized Mac installer package. An independent audit and clean-machine testing are still needed.
 
 ## Integrity
 
-The README fixes the script to commit `f3dac08000025fa47382c3a7f1d492a2fbdf958e`. Its SHA-256 is `88a42bd302b12a2508ff3775451583882a4038227d026758ee57a16399f1b0e2`. The pinned hash protects against an unexpected download. Anyone controlling the README can also change that hash. Compare the source with a copy you trust.
+The README fixes the script to commit `769a87fb353e6f92fd55395ee3019daa02c32c25`. Its SHA-256 is `cecf03146bc19a28f7eff6a8ab823688c12a3d693fad135e62a964abe6471b0f`. The pinned hash protects against an unexpected download. Anyone controlling the README can also change that hash. Compare the source with a copy you trust.
 
 The maintainer checked the two AdGuard Home archives against the [v1.0.2 checksums](https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.2/checksums.txt) and verified both enclosed detached signatures with GnuPG against [AdGuard's published fingerprint](https://github.com/AdguardTeam/AdGuardHome/wiki/Verify-Releases), `28645AC9776EC4C00BCE2AFC0FE641E7235E2EC6`. At setup time the script verifies the archive and the extracted executable by SHA-256, then checks the privileged copy again. This does not require GnuPG on the destination.
 
@@ -19,6 +19,14 @@ The maintainer checked the two AdGuard Home archives against the [v1.0.2 checksu
 - [Google Chrome](https://www.google.com/chrome/) stable is a changing vendor download. Google team `EQHXZ8M8AV`, bundle `com.google.Chrome`. The two app bundles are checked for publisher and identifier with codesign and assessed by Gatekeeper before installation. No quarantine removal or Gatekeeper override. Installation requires a writable Applications folder.
 - [HaGeZi Multi PRO++](https://github.com/hagezi/dns-blocklists) changes regularly. Setup checks HTTPS, title, size, domain-rule syntax and a known control. Future list refreshes are handled by [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome/wiki/Configuration) itself. They depend on continued publisher trust.
 - No package manager, automatic code updater or runtime libraries are installed by the script. Vendors may provide their own software updates. Follow publisher advisories and recheck signatures when updating pins.
+
+## Streaming setup
+
+The v0.1.1 script changes only the version label and printed Chrome walkthrough. The installer does not edit profiles, cookies, site permissions or extension data. The public guide contains no viewing history. The DNS preview and publisher checks below describe the original v0.1.0 testing.
+
+To check the optional setup, confirm Basic is the default and Chrome lists only `www.primevideo.com` and `www.youtube.com` under **On specific sites**. Check that the popup shows **Optimal** on each of those sites after reload and **Basic** on an unrelated site. Test a fresh ad-supported start, pause, resume and seeking. Compare the same titles in both modes and alternate which mode runs first. Separate sponsored page cards from in-player ads. A replay, subscription or change in ad inventory can yield an ad-free start in either mode. Signed-in playback can affect history.
+
+To return to the baseline, select Basic on each site and separately remove its temporary host grant. Check **On click** when no grants remain. [Detailed steps](README.md#streaming-in-chrome)
 
 ## What was tested
 

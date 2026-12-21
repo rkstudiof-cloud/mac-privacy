@@ -2,16 +2,18 @@
 
 **One Terminal command for a guided Mac privacy setup.** Preview tracker blocking, choose a DNS provider, then review Chrome, email and firewall settings. Built with AI assistance and free tools.
 
-**v0.1.0 • Preview release.** The temporary DNS preview ran on Apple silicon. Installation, interruption and rollback have been simulated. A complete admin install, reboot and uninstall on a clean Mac and Intel hardware still need testing. Use a spare Mac first. [Read the script](setup.sh) · [Download the HTML guide](https://github.com/rkstudiof-cloud/mac-privacy/releases/download/v0.1.0/guide.html) · [Recovery](#undo)
+**v0.1.1 • Preview release.** The temporary DNS preview ran on Apple silicon. Installation, interruption and rollback have been simulated. A complete admin install, reboot and uninstall on a clean Mac and Intel hardware still need testing. Use a spare Mac first. [Read the script](setup.sh) · [Download the HTML guide](https://github.com/rkstudiof-cloud/mac-privacy/releases/download/v0.1.1/guide.html) · [Recovery](#undo)
+
+**Already have uBlock Origin Lite?** Go straight to [Streaming in Chrome](#streaming-in-chrome). You can do this without running the installer or changing DNS.
 
 ## Start here
 
 Use a personal, unmanaged Mac with macOS 14 or newer, administrator access, and **automatic DNS on a Wi-Fi connection named Wi-Fi**. This changes Wi-Fi for everyone on that Mac, across networks. Back up first. Skip this on work computers, shared Macs, VPNs, other DNS filters, captive portals and networks with internal names or special DNS. Keep the recovery steps below available offline.
 
-Open **Terminal** with Spotlight. Review [the pinned code](https://github.com/rkstudiof-cloud/mac-privacy/blob/f3dac08000025fa47382c3a7f1d492a2fbdf958e/setup.sh), then use the copy button on this single command and press Return. Run it without `sudo`. No Git, Homebrew, Python, account or paid subscription is needed.
+Open **Terminal** with Spotlight. Review [the pinned code](https://github.com/rkstudiof-cloud/mac-privacy/blob/769a87fb353e6f92fd55395ee3019daa02c32c25/setup.sh), then use the copy button on this single command and press Return. Run it without `sudo`. No Git, Homebrew, Python, account or paid subscription is needed.
 
 ```bash
-(f=$(/usr/bin/mktemp /private/tmp/mac-privacy.XXXXXXXX) && trap '/bin/rm -f "$f"' EXIT && /usr/bin/curl -qfsS https://raw.githubusercontent.com/rkstudiof-cloud/mac-privacy/f3dac08000025fa47382c3a7f1d492a2fbdf958e/setup.sh -o "$f" && echo "88a42bd302b12a2508ff3775451583882a4038227d026758ee57a16399f1b0e2  $f" | /usr/bin/shasum -a 256 -c - && /bin/bash "$f" --install)
+(f=$(/usr/bin/mktemp /private/tmp/mac-privacy.XXXXXXXX) && trap '/bin/rm -f "$f"' EXIT && /usr/bin/curl -qfsS https://raw.githubusercontent.com/rkstudiof-cloud/mac-privacy/769a87fb353e6f92fd55395ee3019daa02c32c25/setup.sh -o "$f" && echo "cecf03146bc19a28f7eff6a8ab823688c12a3d693fad135e62a964abe6471b0f  $f" | /usr/bin/shasum -a 256 -c - && /bin/bash "$f" --install)
 ```
 
 The command downloads a temporary script over HTTPS, checks the SHA-256 digest and removes that download on exit. If verification fails, stop. The checksum only helps if you trust the source of the command.
@@ -31,7 +33,7 @@ The command downloads a temporary script over HTTPS, checks the SHA-256 digest a
 | System DNS | Verifies and installs [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.2), sets [HaGeZi PRO++](https://github.com/hagezi/dns-blocklists), disables query logging and statistics, switches Wi-Fi after tests | Which resolver sees requests and whether to switch |
 | Incoming firewall | Offers to enable the [Apple firewall](https://support.apple.com/guide/mac-help/mh34041/mac) with existing options | Review sharing prompts |
 | Outgoing firewall | Offers to verify and install [LuLu](https://objective-see.org/products/lulu.html) 4.6.0 | Approve its system extension and network filter, then review its rules |
-| Browser | Offers signed Google Chrome if missing and opens the [uBlock Origin Lite listing](https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh) on request | Choose the profile, click Add to Chrome, select Basic and review settings |
+| Browser | Offers signed Google Chrome if missing and opens the [uBlock Origin Lite listing](https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh) on request | Choose your profile and set Basic globally. Optionally enable [Optimal on two sites](#streaming-in-chrome) |
 | Email | Prints the Spark Classic steps | Turn off automatic remote images in your own mail app |
 
 ### Choose your trade-off
@@ -43,8 +45,21 @@ The command downloads a temporary script over HTTPS, checks the SHA-256 digest a
 ### Finish the app steps
 
 - **LuLu** · For a quieter start, allow Apple programs, existing applications, DNS and localhost. Leave Passive Mode and Block All off. Existing apps may still contact trackers. Tighten individual rules later. Keep other security tools active.
-- **Chrome** · Select the right regular profile before opening the store. Verify Raymond Hill as publisher, use [Basic mode](https://github.com/uBlockOrigin/uBOL-home/wiki/Troubleshooting), check EasyPrivacy if offered and keep site access on click. Under Privacy and security, [block third-party cookies](https://support.google.com/chrome/answer/95647), review Ad privacy if available and keep [Safe Browsing](https://support.google.com/chrome/answer/9890866) on Standard or Enhanced. After confirming local filtering, decide whether to switch off Chrome's separate Secure DNS to follow the system path. This can reduce transport privacy with option 2. No profile files, cookies or passwords are edited.
+- **Chrome** · Select the right regular profile before opening the store. Verify Raymond Hill as publisher and check EasyPrivacy if offered. Follow the [site access steps](#streaming-in-chrome) below. Under Privacy and security, [block third-party cookies](https://support.google.com/chrome/answer/95647), review Ad privacy if available and keep [Safe Browsing](https://support.google.com/chrome/answer/9890866) on Standard or Enhanced. After confirming local filtering, decide whether to switch off Chrome's separate Secure DNS to follow the system path. This can reduce transport privacy with option 2. No profile files, cookies or passwords are edited.
 - **Spark Classic on Mac** · In Settings → General → Privacy, turn off Load Remote Images. Reopen settings to check. Newer versions may differ. If you load an image or follow a link manually, the sender may still learn you interacted. The script never installs Spark, opens mail or sends anything.
+
+## Streaming in Chrome
+
+Keep **Basic** as the default. It blocks matching network requests. **Optimal** adds page filtering and scripts that can help with some video ads. It lets uBlock Origin Lite read and change data on the sites you approve. Ads may still play. [How filtering modes work](https://github.com/uBlockOrigin/uBOL-home/wiki/Troubleshooting) · [Chrome site permissions](https://support.google.com/chrome/answer/2664769)
+
+These steps are manual. The installer never grants extension permissions. Names can vary by Chrome version.
+
+1. **Start in the right profile.** Open Chrome → Extensions → Manage extensions → uBlock Origin Lite → Details → Site access. Note existing exceptions. A new installation may request all-sites access. Decline if you are uncomfortable. If you accept, restrict access before browsing. Start with **On click** (sometimes **On select**) and check that the extension’s default filtering mode is **Basic**. Changing an existing setup can remove prior exceptions.
+2. **Set Prime Video.** Visit [www.primevideo.com](https://www.primevideo.com/). Open Extensions → uBlock Origin Lite. Check the hostname in the popup and select **Optimal** for this website. Approve only the matching host, then reload. Stop if a different host or all websites are requested.
+3. **Set YouTube.** Repeat on [www.youtube.com](https://www.youtube.com/). Leave the global mode at Basic. If you prefer to grant no ongoing access, skip both exceptions.
+4. **Verify both controls.** Chrome should show **On specific sites** with just those two host entries. Check the extension popup on each after reload. Both should say **Optimal**. Review any previous overrides and confirm **Basic** on an unrelated site. Keep Incognito and file access off. Try play, pause, resume and seek. An ad-free start alone cannot prove a block.
+
+**Undo one site** by selecting Basic in its popup, then removing just its entry under Site access and reloading. Changing mode alone can leave the permission behind. If you remove both and have no other entries, verify On click again. The DNS undo command leaves these settings alone.
 
 ## Check and maintain
 
