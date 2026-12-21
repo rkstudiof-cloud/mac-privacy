@@ -6,7 +6,13 @@
 
 In [one Mac test](VERIFICATION.md#tracker-test), the filter blocked **11 of 12** known tracker addresses. Results vary. Video ads can still appear.
 
-[**Download the illustrated guide**](https://github.com/rkstudiof-cloud/mac-privacy/releases/download/v0.1.4/guide.html) · [Undo changes](#undo)
+[**Download for Mac**](https://github.com/rkstudiof-cloud/mac-privacy/releases/download/v0.2.0/Aagam-Mac-Privacy-0.2.0.dmg) · [Illustrated guide](https://aagam.dev/mac-privacy) · [Release checks](https://github.com/rkstudiof-cloud/mac-privacy/releases/tag/v0.2.0)
+
+**No Terminal required.** On a spare personal Mac with macOS 14 or later, open the disk image, drag Aagam Mac Privacy to Applications, then open it. Choose **Run temporary test**. If it passes, you can install the filter and approve changes in macOS. Use **Apps & email** for optional steps. Keep the app for recovery.
+
+Apple silicon and Intel. Signed with Developer ID and notarized by Apple. macOS shows Harshit Jain as the developer. This is an early preview. Avoid managed Macs, VPNs, custom Wi-Fi setups and existing filters.
+
+[Offline guide for the original command line version](https://github.com/rkstudiof-cloud/mac-privacy/releases/download/v0.1.4/guide.html) · [Undo changes](#undo)
 
 ## Start here
 
@@ -33,7 +39,7 @@ Pick one. Chrome and Spark Classic need no extra apps.
 
 **What’s verified?** The command checks that the setup file matches the copy we published. Setup checks the AdGuard Home download and verifies the publishers of new Chrome and LuLu downloads. The block list changes. We haven’t reviewed every address.
 
-**What’s still unverified?** We wrote the setup script with AI assistance. It hasn’t had an independent security review or Apple’s installer checks. If you don’t trust the source, skip the command. Stop if a check fails or your Mac warns you. [What we tested](VERIFICATION.md)
+**What’s still unverified?** We wrote the setup script with AI assistance. The standalone shell script has no Apple installer signature. The native Mac app is signed and notarized. Neither has had an independent security review. If you don’t trust the source, skip the command. Stop if a check fails or your Mac warns you. [What we tested](VERIFICATION.md)
 
 You don’t need an Aagam account. Your browsing doesn’t go through Aagam, and the setup sends Aagam no browsing history or test results. The filter is set to keep no list of your website lookups. GitHub and the companies providing downloads see your requests. The service that helps your Mac find websites can see the names it looks up. Sites where you sign in can still record what you do.
 
@@ -53,8 +59,10 @@ In Spark Classic, turn off **Settings → General → Privacy → Load Remote Im
 
 ## Try it once
 
+In the app, select **Run temporary test**. This does not change your Wi-Fi settings. The command below is an alternative for people using Terminal.
+
 <details>
-<summary>Show the Mac filter test and optional installation</summary>
+<summary>Show the original Terminal instructions</summary>
 
 **This is an early version.** We tested the temporary check on a Mac with an Apple chip. We still need to test a full installation, restart and removal on clean Macs. Start on a spare personal Mac with macOS 14 or newer. Skip the command on work or shared Macs, with a VPN, another filter, custom Wi-Fi settings or a network that asks you to sign in.
 
@@ -91,6 +99,8 @@ Back up first. Save the [recovery steps](#undo) offline. You need to be able to 
 </details>
 
 ## Undo
+
+In the app choose **Recovery → Remove Mac filter** before deleting the app. Optional apps and settings stay in place.
 
 <details>
 <summary>Restore your connection or remove the filter</summary>

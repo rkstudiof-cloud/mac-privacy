@@ -1,3 +1,16 @@
+# Aagam Mac Privacy 0.2.0 · Native preview
+
+The [download](https://github.com/rkstudiof-cloud/mac-privacy/releases/tag/v0.2.0) is a signed disk image for macOS 14 and later. Both the application and disk image were signed with Developer ID Application, accepted by Apple for notarization, stapled and validated. Gatekeeper accepted both. The developer shown on macOS is Harshit Jain. Apple notarization does not replace an independent review.
+
+The disk image SHA-256 is `7fbd0799dd5127587f3aa45f72667b7ae509ff215339781d2c65e7b829ed43c8`. The anonymously downloaded copy matched the image tested. Source commit [3f89d0a](https://github.com/rkstudiof-cloud/mac-privacy/tree/3f89d0ac56104c65fc7af32fb71ddbd43474ce83/native) contains the native app. The app bundles the existing shell engine and the original offline guide. Follow the native Recovery screen to remove the filter without Terminal.
+
+- Verified both architecture slices. Self-tests passed natively on Apple silicon and under Rosetta for Intel.
+- The signed app opened and ran a temporary filter on Apple silicon. Tests checked IPv4 and IPv6 loopback, TCP and UDP, a blocked tracker, three ordinary names and a locked dashboard. The app recognized the existing filter and did not offer to replace it.
+- Simulated installation and removal through the native command bridge. Rejected a modified setup resource. Separate fixtures covered cancellation, password validation, partial failures, timeouts, changed Wi-Fi settings and modified service files.
+- Still pending on a clean Mac are a real administrator-approved installation, restart, network change, app permissions and removal. No physical Intel or phone test was performed. Use a spare personal Mac first.
+
+## Earlier command line guide
+
 # Mac Privacy · Release checks · Guide v0.1.4
 
 **Powered by [Aagam](https://aagam.dev/)** · Aagam provides the privacy plan and setup infrastructure, including the installer, tests and recovery instructions. AdGuard Home runs locally. The installer uses no Aagam service for DNS, reporting or account access.
