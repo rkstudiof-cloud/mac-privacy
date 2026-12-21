@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mDrtIXv61F6guTChXH4Iyx11KBYMIPUSh1Hr8PMxOHA='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Mac Privacy · Guided setup</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hh2/tIA1pnGiyP8v+5TDgl9n7xHvA6ttYbgCJ75HGWA='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Mac Privacy · What changes on your Mac?</title>
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#172f2b;font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 main,header,footer{width:min(960px,92%);margin:auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header,footer{padding:24px 0}header{border-bottom:1px solid #cdd9d0}header strong{display:flex;align-items:center;gap:10px;font-size:19px}a{color:#006454;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}small,.meta,footer{font-size:14px}
@@ -15,49 +15,147 @@ code,pre{font:14px/1.65 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;whit
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}article{background:#fff;padding:20px;border-radius:12px;border:1px solid #dbe3dc}article p{margin-bottom:0}label{display:flex;align-items:start;gap:12px;margin-top:16px}input{width:20px;height:20px;accent-color:#086150;flex:none}label span{flex:1}input:checked+span{color:#46766a}.muted{color:#45615b}.terminal .line>span{font-size:14px}footer{padding-bottom:42px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.intro{padding-top:28px}.intro p{font-size:17px}header{padding:16px 0}.controls button{flex-grow:1}code,pre{font-size:13px}}
 @media print{body{background:white}.terminal,pre,.terminal p,.terminal a{color:black;background:white}.terminal{border:1px solid #788}.controls,button{display:none}section,article{break-inside:avoid}a{color:inherit}}
+
+main{padding-bottom:12px}html{scroll-padding-top:18px}.intro{padding-bottom:10px}
+.concerns article{padding:clamp(18px,3vw,30px);border-top:4px solid #146654;min-width:0}
+.concerns h2{font-size:clamp(22px,3vw,28px);line-height:1.16}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;padding:22px 0;border-bottom:1px solid #cdd9d0;font-weight:600}
+details{border-top:1px solid #cdd9d0;margin-top:8px;padding:2px 0}
+details>summary{cursor:pointer;padding:13px 0;color:#065847;font-weight:650;line-height:1.35}
+details[open]>summary{padding-bottom:3px}details[open]{padding-bottom:12px}
+details:target{border-color:#146654}
+summary:focus-visible{outline:3px solid #ce8424;outline-offset:2px}
+.item{display:grid;grid-template-columns:minmax(120px,1fr) 4fr;gap:15px;padding:16px 0;border-top:1px solid #dbe3dc}
+.item strong{color:#146654}
+.item div,p,li{max-width:75ch;overflow-wrap:anywhere}
+li{padding:3px 0}ol{padding-left:24px}.meta+h2{margin-top:10px}
+#undo pre{font-size:15px}#result{min-height:1.6em}.terminal{margin-top:18px}
+@media(max-width:640px){.item{grid-template-columns:1fr;gap:4px}nav{font-size:15px;gap:9px 16px}.intro{padding-top:22px}section{padding:24px 0}details summary{padding:15px 0}}
+@media print{nav,.controls,#copy,#progress{display:none}.grid{display:block}section,article{break-inside:auto}.concerns article{margin:10px 0}h2,h3,summary{break-after:avoid}#undo{break-inside:avoid}}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,2.8vw,14px);font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:600;margin:12px 0 6px}th,td{padding:6px 3px;text-align:right;border-bottom:1px solid #dbe3dc}th:first-child{text-align:left}
 </style></head><body>
 <header><strong><svg width="29" height="32" viewBox="0 0 29 32" fill="none" aria-hidden="true"><path d="M14.5 2 27 7v8c0 6-5 12-12.5 15C7 27 2 21 2 15V7Z" fill="#14594d"/><path d="m9 15 4 4 7-8" stroke="#d9ffd8" stroke-width="2.5" stroke-linecap="round"/></svg>Mac Privacy</strong><a href="https://github.com/rkstudiof-cloud/mac-privacy">View on GitHub ↗</a></header>
 <main>
-<div class="intro"><div class="meta">Personal Macs &nbsp; / &nbsp; Preview v0.1.1</div>
-<h1>Block more trackers<br>on your Mac.</h1>
-<p>Try a local DNS filter, review your browser and choose which apps can connect. One command starts the walkthrough. You approve each change.</p><p><a href="#streaming">Already using Chrome? Skip to the two-site setup ↓</a></p></div>
-<div class="alert"><b>Start on a spare Mac.</b> The live preview passed on Apple silicon. Administrator installation and recovery were simulated. Clean installs, reboot and Intel testing remain open. Use macOS 14 or later with automatic DNS on a personal Wi-Fi service named Wi-Fi. Avoid managed devices, VPNs and existing filters. Keep a backup and the <a href="#undo">offline recovery steps</a>.</div>
-<div class="terminal"><div class="line"><h2>Open Terminal</h2><a href="https://github.com/rkstudiof-cloud/mac-privacy/blob/769a87fb353e6f92fd55395ee3019daa02c32c25/setup.sh">Read the script ↗</a></div>
-<p>Press ⌘ Space, type Terminal and press Return. Review the selected command before pasting. You can start with a temporary test.</p>
-<div class="controls" hidden><button data-mode="preview" aria-pressed="true">Preview</button><button data-mode="install" aria-pressed="false">Guided install</button><button data-mode="apps" aria-pressed="false">Apps only</button><button data-mode="check" aria-pressed="false">Check</button></div>
-<pre id="cmd">(f=$(/usr/bin/mktemp /private/tmp/mac-privacy.XXXXXXXX) &amp;&amp; trap '/bin/rm -f "$f"' EXIT &amp;&amp; /usr/bin/curl -qfsS https://raw.githubusercontent.com/rkstudiof-cloud/mac-privacy/769a87fb353e6f92fd55395ee3019daa02c32c25/setup.sh -o "$f" &amp;&amp; echo "cecf03146bc19a28f7eff6a8ab823688c12a3d693fad135e62a964abe6471b0f  $f" | /usr/bin/shasum -a 256 -c - &amp;&amp; /bin/bash "$f" --preview)</pre>
-<div class="line"><span id="result" role="status">Runs a temporary Cloudflare HTTPS test without switching DNS.</span><button id="copy" hidden>Copy command</button></div>
-<noscript>For guided setup, replace <code>--preview</code> with <code>--install</code> before running. To skip DNS, use <code>--apps</code>.</noscript>
-<p><small>The command verifies the downloaded script before it runs. It never needs an Apple ID, Google password, Git, Python or Homebrew. Only the guided installation and optional firewall change request administrator approval.</small></p></div>
-<section><h2>Choose where lookups go</h2><div class="grid">
-<article><h3>1 &nbsp; Encrypted</h3><p>Cloudflare public DNS over HTTPS receives unblocked lookups. No plaintext fallback. Some local names may stop working. No Gateway account or VPN is needed.</p></article>
-<article><h3>2 &nbsp; Speed first</h3><p>Keep this network’s first DNS address with Cloudflare malware-filtering fallbacks. <b>Upstream requests are unencrypted.</b> The address stays fixed across Wi-Fi networks. Avoid this on a travelling laptop.</p></article></div>
-<p>Both options use AdGuard Home with HaGeZi Multi PRO++, normal cache lifetimes and query history off. PRO++ can block legitimate services. DNS cannot hide your IP or stop all fingerprinting and first-party tracking.</p></section>
-<section><div class="line"><h2>Finish the setup</h2><span class="muted" id="progress" aria-live="polite">Optional checklist · saved only on this page until reload</span></div>
-<label><input type="checkbox"><span><b>DNS filter.</b> After the preview passes, approve the Wi-Fi switch if wanted. Save a unique dashboard password. Open <a href="http://127.0.0.1:3480">the local dashboard</a> as <code>admin</code>. Your Mac password belongs only in the system administrator prompt.</span></label>
-<label><input type="checkbox"><span><b>Network access.</b> Review the Apple firewall prompt. Allow the <a href="https://objective-see.org/products/lulu.html">LuLu</a> extension and network filter only if you want outbound monitoring. Check existing apps, DNS and localhost exceptions. Keep Passive Mode and Block All off.</span></label>
-<label><input type="checkbox"><span><b>Chrome.</b> Choose your profile. Add <a href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh">uBlock Origin Lite</a> by Raymond Hill. Review the <a href="#streaming">site permissions below</a> before browsing. Check EasyPrivacy if offered. Block third-party cookies, review Ad privacy and keep Standard or Enhanced Safe Browsing. Review Secure DNS only after verifying the Mac filter.</span></label>
-<label><input type="checkbox"><span><b>Spark Classic.</b> Under Settings → General → Privacy, turn off Load Remote Images. Loading images manually can still reveal a message open. No mail access is required.</span></label>
-<label><input type="checkbox"><span><b>Check normal use.</b> Run Check above, then test sign-ins, video, calls and sharing. Repeat after a restart and a Wi-Fi change. The script cannot verify browser or mail choices.</span></label></section>
-<section id="streaming"><div class="meta">Optional &nbsp; / &nbsp; Manual Chrome settings</div>
-<h2>Basic everywhere, Optimal on two sites</h2>
-<p>Basic blocks matching network requests. Optimal also filters page elements and runs scripts. It can help with some video ads, but it requires permission to read and change site data. No Terminal command or DNS change is needed.</p>
-<p><b>Start in your usual Chrome profile.</b> Go to Extensions → Manage extensions → uBlock Origin Lite → Details → Site access. Note existing exceptions before changing them. If a new install requests all-sites access, you can decline. If you accept, restrict access before browsing. Start with <b>On click</b> (or <b>On select</b>) and check that the extension default is <b>Basic</b>.</p>
-<div class="grid">
-<article><h3>1 &nbsp; Prime Video</h3><p>Visit <a href="https://www.primevideo.com/">www.primevideo.com</a>. Open Extensions → uBlock Origin Lite. Choose <b>Optimal</b> for this website and approve only the matching hostname. Reload the page.</p></article>
-<article><h3>2 &nbsp; YouTube</h3><p>Visit <a href="https://www.youtube.com/">www.youtube.com</a>. Repeat the same steps there and reload. Stop if the prompt names another site or asks for access to all websites.</p></article>
+<div class="intro" id="top">
+<div class="meta">For personal Macs &nbsp; / &nbsp; Free tools &nbsp; / &nbsp; Preview</div>
+<h1>Less tracking on your Mac.</h1>
+<p>When you open a shopping page, your browser may also contact an advertising company. We set up a filter that stops many of those extra connections. We also changed how Chrome and email handle tracking.</p>
 </div>
-<p><b>Verify.</b> Chrome should show <b>On specific sites</b> with only those two entries. Both site popups should show Optimal. Review prior overrides and check Basic on an unrelated page. Leave Incognito and local file access off. Test play, pause, resume and seek. An ad-free start alone cannot prove blocking.</p>
-<p><b>Undo.</b> Choose Basic on the affected site. Also remove its entry in Chrome’s Site access list and reload. After removing both, check for On click if no other entries remain. The installer never grants or removes these permissions.</p>
-<p><a href="https://github.com/uBlockOrigin/uBOL-home/wiki/Troubleshooting">Filtering modes ↗</a> &nbsp; · &nbsp; <a href="https://support.google.com/chrome/answer/2664769">Chrome permissions ↗</a></p></section>
-<section id="undo"><h2>Get back online</h2><p>For this installer only, run the offline command below. It restores automatic Wi-Fi DNS before retiring the service and keeps a local backup. Firewall and app changes stay separate.</p><pre>/bin/bash /Library/MacPrivacy/setup.sh --undo</pre>
-<p>If necessary, open System Settings → Wi-Fi → Details → DNS. Remove only <code>127.0.0.1</code> and <code>::1</code> if this installer added them to a previously automatic service. Apply and verify connectivity. Leave other settings alone.</p>
-<p><a href="https://github.com/rkstudiof-cloud/mac-privacy#undo">Full recovery steps ↗</a> &nbsp; · &nbsp; <a href="https://github.com/rkstudiof-cloud/mac-privacy/blob/main/VERIFICATION.md">Verification notes ↗</a></p></section>
+<div class="grid concerns">
+<article><h2>Will it slow down my internet?</h2>
+<p><b>Downloads stayed about the same on our Mac.</b> Sending files was slower in our last test. We ran too few tests to say why. A website may also take a little longer to open.</p>
+<p>Compare the same video call and file upload on your Wi-Fi before and after setup.</p>
+<details><summary>What did you measure?</summary>
+<p>We measured how quickly files move on one Wi-Fi connection. Higher numbers mean faster transfers.</p>
+<table><caption>Speed in megabits per second</caption><thead><tr><th scope="col">Setup</th><th scope="col">Download</th><th scope="col">Upload</th></tr></thead>
+<tbody><tr><th scope="row">Before</th><td>137.7</td><td>147.2</td></tr><tr><th scope="row">Filter</th><td>135.5</td><td>144.4</td></tr><tr><th scope="row">Filter + LuLu</th><td>140.5</td><td>133.6</td></tr></tbody></table>
+<p>We used one test before, the middle result of three with the filter and one after adding LuLu. That last upload was about 9% slower than the first. We tested our original setup. The short test below checks filtering. It doesn’t measure speed.</p></details>
+</article>
+<article><h2>Will it install apps I don’t know?</h2>
+<p><b>The test downloads and runs one program, AdGuard Home.</b> It checks website names against a block list. When the test ends, it stops the program and removes the temporary files. You decide whether to keep it running.</p>
+<p>Chrome and LuLu are separate choices. The setup checks the publishers of new downloads. You add any Chrome extension yourself.</p>
+<details><summary>Who checked the software?</summary>
+<p>The command checks that the setup file matches the copy we published. Setup checks AdGuard Home against the release we reviewed. It checks the publisher and asks macOS to verify new copies of Chrome and LuLu.</p>
+<p>The list changes over time. We check its format when you start. We haven’t checked every address. We wrote the setup script. It hasn’t had an independent security review or Apple’s installer checks.</p>
+<p>If you don’t trust the source, skip the command. If a check fails or Apple warns you, stop. Keep your Mac’s protections on.</p>
+<a href="https://github.com/rkstudiof-cloud/mac-privacy/blob/v0.1.2/VERIFICATION.md">See the checks and their limits ↗</a></details>
+</article>
+</div>
+<nav aria-label="Guide sections"><a href="#changes">What changes</a><a href="#questions">Everyday questions</a><a href="#start">Try it</a><a href="#streaming">Chrome only</a><a href="#undo">Undo</a></nav>
+
+<section id="changes"><h2>What did we change, and why?</h2>
+<p>You can pick the parts that suit you. For example, you can change how email loads pictures without installing anything.</p>
+<div class="item"><strong>On the Mac</strong><div><b>Stop known trackers before they connect.</b> <a href="https://github.com/AdguardTeam/AdGuardHome">AdGuard Home</a> checks the website names your Mac looks up against <a href="https://github.com/hagezi/dns-blocklists">HaGeZi PRO++</a>. That’s a regularly updated list, not another app. A blocked address can sometimes stop a useful feature too.</div></div>
+<div class="item"><strong>In Chrome</strong><div><b>Make it harder for advertisers to follow you between sites.</b> We blocked third-party cookies and used <a href="#streaming">uBlock Origin Lite</a> to stop many ads and trackers. Some sign-in buttons or embedded videos can stop working. You can keep your usual browser.</div></div>
+<div class="item"><strong>In email</strong><div><b>Reduce clues that you opened a message.</b> A sender can learn when a tiny picture loads. In Spark Classic, we turned off <b>Load Remote Images</b> in Settings → General → Privacy. Pictures now wait for a click. Loading them or following a link can still tell the sender you responded. Setup never installs Spark or reads mail.</div></div>
+<div class="item"><strong>For other apps</strong><div><b>See when apps try to connect.</b> Apple’s built-in firewall helps limit connections coming into the Mac. The optional <a href="https://objective-see.org/products/lulu.html">LuLu</a> app can ask before an app connects out. You may see more prompts. Blocking the wrong connection can interrupt calls or sharing.</div></div>
+</section>
+
+<section id="questions"><h2>What else should I know?</h2>
+<details><summary>Is it free? Do I need an account?</summary><p>The setup and the tools it offers are free. You don’t need a new online account or subscription. Keeping the filter requires creating a password just for its settings on your Mac.</p></details>
+<details><summary>Who can see what I do online?</summary>
+<p>The setup sends the project team no report. The filter is set to keep no list of the website names you look up. Download providers such as GitHub see your download request. The service that helps your Mac find websites can see the names it looks up.</p>
+<p>Sites you sign in to can still record your activity. This does not hide your internet address, stop all tracking or replace security updates. Some apps use their own way to find websites and can bypass the filter.</p></details>
+<details><summary>Will it affect anyone else at home?</summary><p>The full setup changes Wi-Fi settings for everyone who uses this Mac, even on other Wi-Fi networks. It leaves your router, phones, TVs and other computers alone. Your other devices won’t gain this protection.</p></details>
+<details><summary>Will it remove every YouTube or Prime Video ad?</summary><p>No. A video and its ads can come from the same place. Blocking everything there could stop the show. We saw fewer ads in a few short trials with stronger Chrome filtering. Ads also varied between plays. An ad-free start doesn’t prove a block.</p></details>
+<details><summary>Could it break a website or leave me offline?</summary><p>Yes. A site may need an address on the block list. If the filter stops running, the Mac may have trouble finding websites. Save the <a href="#undo">recovery steps</a> before installing. Test your everyday apps after restarting and when you change Wi-Fi.</p></details>
+<details><summary>What still needs testing?</summary><p>We ran the temporary test on a Mac with an Apple chip. We rehearsed installation and recovery with simulated changes. We still need to test the full installation, restart and removal on clean Macs with Apple and Intel chips. The results above came from an earlier setup on one Mac.</p></details>
+</section>
+
+<section id="start"><div class="meta">Your choice</div><h2>Where should I start?</h2>
+<p><b>Just want to change Chrome or email?</b> Skip the command. Follow the <a href="#streaming">Chrome steps</a> or the <a href="#changes">email instructions</a>.</p>
+<div class="alert"><b>Want to try the Mac filter?</b> This is an early version. Start on a spare personal Mac running macOS 14 or later. Skip it on a work or shared Mac, with a VPN, another filter, special network settings or Wi-Fi that asks you to sign in. If you’re unsure, stick to the browser or email steps.</div>
+<details id="try"><summary>Show the test and setup commands</summary>
+<p>Opening this guide changes nothing. The test runs AdGuard Home briefly, asks Cloudflare to look up a few website names and checks that a known tracker is blocked. It leaves your Wi-Fi settings alone. It doesn’t protect your regular browsing afterward.</p>
+<ol><li>Read <a href="https://github.com/rkstudiof-cloud/mac-privacy/blob/769a87fb353e6f92fd55395ee3019daa02c32c25/setup.sh">the setup script</a> or ask someone you trust to check it. Never paste a command you don’t trust.</li>
+<li>Leave <b>Test only</b> selected. Copy the command. Press ⌘ Space, type <b>Terminal</b> and open it. Paste with ⌘ V and press Return.</li>
+<li>Look for <b>Preview passed</b>. This means the short check worked. If you see a warning or the test fails, stop. The temporary test needs no administrator password. If you want to keep the filter, read <a href="#install">the installation steps</a> before selecting Guided install.</li></ol>
+<div class="terminal"><div class="line"><h3>Choose a command</h3><a href="#undo">Save recovery steps first ↓</a></div>
+<div class="controls" hidden><button data-mode="preview" aria-pressed="true">Test only</button><button data-mode="install" aria-pressed="false">Guided install</button><button data-mode="apps" aria-pressed="false">App choices</button><button data-mode="check" aria-pressed="false">Check setup</button></div>
+<p id="result" role="status">Runs a short test and stops. Your Wi-Fi settings stay the same.</p>
+<pre id="cmd">(f=$(/usr/bin/mktemp /private/tmp/mac-privacy.XXXXXXXX) &amp;&amp; trap '/bin/rm -f "$f"' EXIT &amp;&amp; /usr/bin/curl -qfsS https://raw.githubusercontent.com/rkstudiof-cloud/mac-privacy/769a87fb353e6f92fd55395ee3019daa02c32c25/setup.sh -o "$f" &amp;&amp; echo "cecf03146bc19a28f7eff6a8ab823688c12a3d693fad135e62a964abe6471b0f  $f" | /usr/bin/shasum -a 256 -c - &amp;&amp; /bin/bash "$f" --preview)</pre>
+<button id="copy" hidden>Copy command</button>
+<noscript>Copy the test command above by hand. The <a href="https://github.com/rkstudiof-cloud/mac-privacy#start-here">GitHub guide</a> has the separate installation command.</noscript></div>
+</details>
+<details id="install"><summary>Install the filter after the test</summary>
+<p><b>Before you install</b>, make a backup and save this page where you can open it offline. You need permission to manage the Mac. Your connection must be called Wi-Fi and use automatic settings for finding websites, called DNS. If you already set up a filter, skip this step.</p>
+<ol><li>Open the <a href="#try">command box</a> above. Choose <b>Guided install</b> instead of Test only. Copy and run that command in Terminal.</li>
+<li>If you want to continue, choose <b>1 · Encrypted</b>. Cloudflare helps find websites. It sees the names it looks up, and the connection to it is private. Some home network names might stop working.</li>
+<li><b>2 · Speed</b> keeps the current network’s address service and uses Cloudflare as a backup. It may be faster, but the network can see the names. The saved service may fail on other Wi-Fi networks. Avoid this on a Mac you travel with.</li>
+<li>The test runs again. At the question about installing and switching Wi-Fi, press Return to stop or type <b>y</b> to continue. Continuing changes how this Mac finds websites and keeps the filter running after a restart.</li>
+<li>Create a new password of 14–64 characters for the filter. Save it. Use your Mac password only when macOS asks to approve the change. You won’t see the letters as you type. You never need an Apple ID or Google password here.</li>
+<li>The next questions are optional. Press Return at each yes/no question to skip it. Skipping apps leaves the filter you approved in place.</li></ol>
+</details>
+<details><summary>What if I only want the optional apps?</summary><p>Select <b>App choices</b> in the <a href="#try">command box</a> above. Copy and run that command in Terminal. You’ll be asked about Apple’s firewall, LuLu and <a href="https://www.google.com/chrome/">Google Chrome</a> separately. This keeps your current Wi-Fi settings. Chrome extensions and Spark settings are always manual. You can skip LuLu if you don’t want connection alerts.</p></details>
+</section>
+
+<section id="streaming"><h2>How do I set up Chrome?</h2>
+<p>Use the profile you normally browse with. You can stop after any step. No Terminal command is needed.</p>
+<details><summary>Use the protections already in Chrome</summary><p>In Chrome → Settings → Privacy and security, block third-party cookies to limit tracking across websites. Review Ad privacy if shown. Under Security, keep Safe Browsing on Standard or Enhanced to warn you about dangerous sites. If a sign-in stops working, undo the last change and try again.</p></details>
+<details><summary>Block many ads and trackers with a free extension</summary><p>Choose <a href="https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh">uBlock Origin Lite by Raymond Hill</a> in the Chrome Web Store. A new install may ask to read and change data on all sites. You can decline and skip the extension.</p>
+<p>If you accept, limit access before browsing. Go to Extensions → Manage extensions → uBlock Origin Lite → Details → Site access. Note any exceptions you already use. Select <b>On click</b> or <b>On select</b>. Check the extension’s default is <b>Basic</b>. Keep access to private windows and local files off.</p></details>
+<details><summary>Try stronger filtering on Prime Video and YouTube</summary>
+<p><b>Basic</b> already blocks many requests. <b>Optimal</b> also lets the extension read and change the page on sites you choose.</p>
+<ol><li>Visit <a href="https://www.primevideo.com/">www.primevideo.com</a>. Open Extensions → uBlock Origin Lite. Choose <b>Optimal</b> for this website. Approve only the address shown here and reload.</li>
+<li>Repeat on <a href="https://www.youtube.com/">www.youtube.com</a>. Stop if asked for access to all sites or a different address.</li>
+<li>Check that Chrome’s <b>On specific sites</b> list has only these two entries. Both sites should show Optimal. Check Basic on an unrelated site. Try playing, pausing and jumping ahead.</li></ol>
+<p>To undo, choose Basic on the site and separately remove its entry under Site access. Reload. Check for On click when no entries remain. <a href="https://support.google.com/chrome/answer/2664769">Chrome’s instructions ↗</a></p></details>
+</section>
+
+<section><div class="line"><h2>Did it work?</h2><span class="muted" id="progress" aria-live="polite">Optional checklist · resets when you reload</span></div>
+<label><input type="checkbox"><span>My usual sites open, I can sign in and videos play.</span></label>
+<label><input type="checkbox"><span>I tried a call and an upload on the same Wi-Fi as before.</span></label>
+<label><input type="checkbox"><span>I tested again after restarting and changing Wi-Fi.</span></label>
+<p>If you installed the Mac filter, choose <b>Check setup</b> in the <a href="#try">command box</a> and run the command in Terminal. This checks the filter and firewall status. Check your Chrome and email choices yourself.</p>
+</section>
+<section id="undo"><div class="meta">Keep a copy offline</div><h2>How do I undo this?</h2>
+<p><b>Just tried the temporary test?</b> There’s nothing to undo. If a website broke after a Chrome change, reverse that change first. Restore any email, firewall or app settings separately.</p>
+<p><b>Installed the filter with this guide?</b> Open Terminal and run the line below. Confirm when asked. It restores automatic Wi-Fi address lookups, stops the filter and keeps a backup on this Mac. It leaves optional apps in place.</p>
+<pre>/bin/bash /Library/MacPrivacy/setup.sh --undo</pre>
+<p><b>Already offline?</b> If this installer added <code>127.0.0.1</code> and <code>::1</code> as the only two entries, open System Settings → Wi-Fi → Details → DNS. Remove just those two entries, click OK and apply. Leave any unfamiliar entries alone. Check your connection, then run the undo command. If you’re unsure, stop and ask someone you trust.</p>
+<p><a href="https://github.com/rkstudiof-cloud/mac-privacy/blob/v0.1.2/SETUP.md#undo">App removal and recovery ↗</a> &nbsp; · &nbsp; <a href="https://github.com/rkstudiof-cloud/mac-privacy/blob/v0.1.2/VERIFICATION.md">What we checked ↗</a></p>
+</section>
 </main>
 <footer><span>No analytics or external resources on open</span><span>Independent project · AI-assisted</span></footer>
 <script>
+function reveal(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target && target.tagName==='DETAILS'){target.open=true;target.scrollIntoView();}
+}
+window.addEventListener('hashchange',reveal);
+document.addEventListener('click',event=>{
+ const a=event.target.closest('a');
+ if(a && a.hash && a.hash===location.hash)requestAnimationFrame(reveal);
+});
+reveal();
+let toClose=[];
+window.addEventListener('beforeprint',()=>{
+ toClose=Array.from(document.querySelectorAll('details:not([open])'));
+ toClose.forEach(d=>d.open=true);
+});
+window.addEventListener('afterprint',()=>{toClose.forEach(d=>d.open=false);toClose=[];});
 const cmd=document.getElementById('cmd'),base=cmd.textContent,copy=document.getElementById('copy'),result=document.getElementById('result');
-const messages={preview:result.textContent,install:'Tests first, then asks before changing Wi-Fi DNS.',apps:'Offers app and firewall choices without changing DNS.',check:'Checks local filtering and firewall status with test queries.'};
+const messages={preview:result.textContent,install:'Tests first, then asks to keep the filter running for everyone on this Mac.',apps:'Offers optional apps and firewall settings. Keeps your Wi-Fi settings.',check:'Checks the filter and firewall. Check Chrome and email yourself.'};
 const buttons=document.querySelectorAll('[data-mode]');
 document.querySelector('.controls').hidden=false;
 copy.hidden=false;
@@ -69,7 +167,7 @@ buttons.forEach(button=>button.addEventListener('click',()=>{
 }));
 copy.addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(cmd.textContent);copy.textContent='Copied';}
- catch{const range=document.createRange();range.selectNodeContents(cmd);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);result.textContent='Command selected. Press ⌘ C to copy.';}
+ catch{const range=document.createRange();range.selectNodeContents(cmd);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);result.textContent='Copy didn’t work. Press ⌘ C to copy the selected command.';}
 });
 const checks=document.querySelectorAll('input');
 checks.forEach(box=>box.addEventListener('change',()=>{document.getElementById('progress').textContent=document.querySelectorAll('input:checked').length+' of '+checks.length+' reviewed · resets on reload';}));

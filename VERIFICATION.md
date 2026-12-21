@@ -1,4 +1,6 @@
-# Release checks · v0.1.1
+# Release checks · Guide v0.1.2
+
+This documentation release keeps the v0.1.1 installer unchanged. [Plain-language overview](README.md) · [Full setup notes](SETUP.md)
 
 Review [setup.sh](setup.sh) before allowing privileged changes. This is a source release. It is not a signed or notarized Mac installer package. An independent audit and clean-machine testing are still needed.
 
@@ -19,6 +21,18 @@ The maintainer checked the two AdGuard Home archives against the [v1.0.2 checksu
 - [Google Chrome](https://www.google.com/chrome/) stable is a changing vendor download. Google team `EQHXZ8M8AV`, bundle `com.google.Chrome`. The two app bundles are checked for publisher and identifier with codesign and assessed by Gatekeeper before installation. No quarantine removal or Gatekeeper override. Installation requires a writable Applications folder.
 - [HaGeZi Multi PRO++](https://github.com/hagezi/dns-blocklists) changes regularly. Setup checks HTTPS, title, size, domain-rule syntax and a known control. Future list refreshes are handled by [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome/wiki/Configuration) itself. They depend on continued publisher trust.
 - No package manager, automatic code updater or runtime libraries are installed by the script. Vendors may provide their own software updates. Follow publisher advisories and recheck signatures when updating pins.
+
+## Internet speed
+
+We used Apple’s networkQuality on one Wi-Fi connection during the original Mac setup. These are sequential observations of the speed-first setup, not benchmarks of the public installer or the encrypted option.
+
+| Stage | Downloads (Mbps) | Uploads (Mbps) | Runs |
+| --- | ---: | ---: | --- |
+| Before | 137.7 | 147.2 | 1 |
+| AdGuard Home | 135.5 | 144.4 | Median of 3 |
+| AdGuard Home and LuLu | 140.5 | 133.6 | 1 |
+
+The last upload was about 9% below the first. The sample cannot separate software effects from variation in Wi-Fi or the internet connection. Looking up a website name is a separate step from downloading a file. Preview checks filtering and connectivity only.
 
 ## Streaming setup
 
